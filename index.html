@@ -1725,6 +1725,91 @@
       line-height: 1.35
     }
 
+    /* Vertical (portrait / mobile) video — YouTube Shorts 9:16 */
+    .video-short {
+      position: relative;
+      aspect-ratio: 9/16;
+      width: 100%;
+      max-width: 300px;
+      margin: 0 auto;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      background: #000;
+      box-shadow: var(--sh-sm)
+    }
+
+    .video-short iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block
+    }
+
+    /* ACTIVITY TABLE */
+    .activity-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      min-width: 640px
+    }
+
+    .activity-table th,
+    .activity-table td {
+      padding: 8px 10px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap
+    }
+
+    .activity-table thead th {
+      font-weight: 700;
+      color: var(--txt-2);
+      background: var(--bg-input)
+    }
+
+    .activity-table thead tr:first-child th {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--txt-3);
+      border-bottom: 1px solid var(--border-md)
+    }
+
+    .activity-table .at-grp-deg {
+      color: var(--brand);
+      background: var(--brand-muted)
+    }
+
+    .activity-table .at-grp-gran {
+      color: var(--blue);
+      background: var(--blue-bg)
+    }
+
+    .activity-table .at-fecha {
+      text-align: left;
+      font-weight: 600;
+      color: var(--txt-1)
+    }
+
+    .activity-table tbody tr:hover {
+      background: var(--brand-muted)
+    }
+
+    .activity-table .at-total {
+      font-weight: 800;
+      color: var(--brand)
+    }
+
+    .activity-table tfoot td {
+      font-weight: 800;
+      color: var(--txt-1);
+      border-top: 2px solid var(--border-md);
+      background: var(--bg-input)
+    }
+
     .media-sub {
       font-size: 10px;
       font-weight: 700;
@@ -2786,8 +2871,55 @@
         </div>
 
 
+        <!-- ── ACTIVIDAD (tabla) ── -->
+        <div id="actividad" style="scroll-margin-top:72px;">
+          <div class="section-header">
+            <div class="section-accent"></div>
+            <div class="section-title">Actividad de la campaña</div>
+            <div class="section-line"></div>
+          </div>
+          <div class="card">
+            <div class="card-inner">
+              <div style="overflow-x:auto;">
+                <table class="activity-table">
+                  <thead>
+                    <tr>
+                      <th>Actividad</th>
+                      <th class="at-grp-deg" colspan="5">Degustación</th>
+                      <th class="at-grp-gran" colspan="3">Degustación Granizado</th>
+                    </tr>
+                    <tr>
+                      <th class="at-fecha">Fecha</th>
+                      <th>Clásico</th>
+                      <th>Chamoy</th>
+                      <th>Chile y lima</th>
+                      <th>Escarchadores</th>
+                      <th>TOTAL (botes)</th>
+                      <th>Vasos chupito</th>
+                      <th>Llaveros</th>
+                      <th>TOTAL</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="at-fecha">18-jun</td><td>2</td><td>2</td><td>2</td><td>2</td><td class="at-total">8</td><td>400</td><td>0</td><td class="at-total">400</td></tr>
+                    <tr><td class="at-fecha">19-jun</td><td>3</td><td>3</td><td>2</td><td>3</td><td class="at-total">11</td><td>1080</td><td>350</td><td class="at-total">1430</td></tr>
+                    <tr><td class="at-fecha">20-jun</td><td>3</td><td>4</td><td>3</td><td>3</td><td class="at-total">13</td><td>194</td><td>80</td><td class="at-total">274</td></tr>
+                    <tr><td class="at-fecha">21-jun</td><td>3</td><td>3</td><td>3</td><td>2</td><td class="at-total">11</td><td>40</td><td>82</td><td class="at-total">122</td></tr>
+                    <tr><td class="at-fecha">22-jun</td><td>2</td><td>4</td><td>2</td><td>3</td><td class="at-total">11</td><td>480</td><td>48</td><td class="at-total">528</td></tr>
+                    <tr><td class="at-fecha">23-jun</td><td>3</td><td>4</td><td>1</td><td>4</td><td class="at-total">12</td><td>40</td><td>31</td><td class="at-total">71</td></tr>
+                    <tr><td class="at-fecha">24-jun</td><td>4</td><td>3</td><td>1</td><td>4</td><td class="at-total">12</td><td>0</td><td>138</td><td class="at-total">138</td></tr>
+                  </tbody>
+                  <tfoot>
+                    <tr><td class="at-fecha">TOTAL</td><td>20</td><td>23</td><td>14</td><td>21</td><td>78</td><td>2234</td><td>729</td><td>2963</td></tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- ── KPIs ── -->
-        <div id="kpis" style="scroll-margin-top:72px;">
+        <div id="kpis" style="scroll-margin-top:72px;margin-top:32px;">
           <div class="section-header">
             <div class="section-accent"></div>
             <div class="section-title">Resumen ejecutivo</div>
@@ -2950,20 +3082,20 @@
         <div id="media" style="scroll-margin-top:72px;margin-top:40px;">
           <div class="section-header">
             <div class="section-accent"></div>
-            <div class="section-title">Material de campaña</div>
+            <div class="section-title">Foto y vídeo de la campaña</div>
             <div class="section-line"></div>
           </div>
-          <div style="display:flex;flex-direction:column;gap:16px;" class="media-row">
-            <div class="card" style="min-width:0;">
+          <div style="display:flex;flex-direction:row;gap:16px;align-items:stretch;" class="media-row">
+            <div class="card" style="min-width:0;flex:2;">
               <div class="card-inner" style="display:flex;flex-direction:column;height:100%;">
                 <div class="card-header">
                   <div class="card-label">Fotos</div>
                   <h3 class="card-question">Fotos de la campaña</h3>
                 </div>
-                <div id="mediaPhotos" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px;"></div>
+                <div id="mediaPhotos" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px;"></div>
               </div>
             </div>
-            <div class="card" style="min-width:0;">
+            <div class="card" style="min-width:0;flex:1;">
               <div class="card-inner" style="display:flex;flex-direction:column;height:100%;">
                 <div class="card-header">
                   <div class="card-label">Vídeo</div>
@@ -4990,18 +5122,24 @@
       finally { btn.innerHTML = orig; btn.disabled = false; }
     });
 
-    // ── MEDIA (Google Drive photos + YouTube videos) ──
+    // ── MEDIA (local photos + YouTube videos) ──
     const MEDIA_PHOTOS = [
-      // Fotos pendientes de entrega para la campaña Tajín.
+      'WhatsApp Image 2026-06-23 at 16.49.27 (1).jpeg',
+      'WhatsApp Image 2026-06-23 at 16.49.27 (13).jpeg',
+      'WhatsApp Image 2026-06-23 at 16.49.27 (14).jpeg',
+      'WhatsApp Image 2026-06-23 at 16.49.27 (16).jpeg',
+      'WhatsApp Image 2026-06-23 at 16.49.30 (15).jpeg',
+      'WhatsApp Image 2026-06-23 at 16.49.30 (44).jpeg',
     ].slice(0, 8); // Show only the first 8 photos in the media section
     const MEDIA_VIDEOS = [
-      // Vídeo pendiente de entrega para la campaña Tajín.
+      { id: 'lBZCmy9eDxg', title: 'Vídeo de la campaña Tajín' },
     ];
 
-    const driveThumb = (id, w) => `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
+    // Local files sit next to this HTML; encode spaces/parentheses for the URL.
+    const photoSrc = (f) => encodeURI(f);
 
-    // Lightbox sources (full-size Drive previews)
-    const LB_SRCS = MEDIA_PHOTOS.map(id => driveThumb(id, 1920));
+    // Lightbox sources (full-size local previews)
+    const LB_SRCS = MEDIA_PHOTOS.map(photoSrc);
     let lbIdx = 0;
 
     function buildMedia() {
@@ -5010,9 +5148,9 @@
         ph.style.gridTemplateColumns = '1fr';
         ph.innerHTML = `<div style="grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:160px;border:1.5px dashed var(--border-md);border-radius:var(--r-md);color:var(--txt-3);font-size:12px;font-weight:600;text-align:center;padding:20px;">Fotos de la campaña · próximamente</div>`;
       } else if (ph) {
-        ph.innerHTML = MEDIA_PHOTOS.map((id, i) => `
+        ph.innerHTML = MEDIA_PHOTOS.map((f, i) => `
           <div class="photo-thumb" onclick="openLightbox(${i})">
-            <img src="${driveThumb(id, 1000)}" alt="Foto ${i + 1}" loading="lazy" referrerpolicy="no-referrer">
+            <img src="${photoSrc(f)}" alt="Foto ${i + 1}" loading="lazy">
             <div class="photo-zoom-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
@@ -5024,14 +5162,11 @@
       if (vid) {
         vid.innerHTML = MEDIA_VIDEOS.length ? MEDIA_VIDEOS.map((v, i) => `
           <div class="video-item">
-            <a class="video-thumb" href="https://youtu.be/${v.id}" target="_blank" rel="noopener" aria-label="${v.title}">
-              <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="${v.title}" loading="lazy">
-              <div class="video-play-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M8 5v14l11-7z"/>
-                </svg>
-              </div>
-            </a>
+            <div class="video-short">
+              <iframe src="https://www.youtube.com/embed/${v.id}" title="${v.title}" loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
           </div>`).join('') : `
           <div class="video-thumb" style="position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0F1729,#375395);min-height:180px;border-radius:var(--r-md);">
             <div class="video-play-icon" style="opacity:.85;">
